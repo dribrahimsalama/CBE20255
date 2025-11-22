@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="title is-4">Moderation queue</h2>
+<p>Review OCR text and metadata before publishing.</p>
+
+<div class="box">
+    <h3 class="title is-5">Upload a new PDF</h3>
+    <form method="post" action="/admin/upload" enctype="multipart/form-data">
+        <div class="field is-grouped">
+            <p class="control">
+                <input class="input" type="number" name="year" placeholder="Year" required>
+            </p>
+            <p class="control">
+                <input class="input" type="text" name="subject" placeholder="Subject" required>
+            </p>
+            <p class="control">
+                <input class="input" type="text" name="topic" placeholder="Topic" required>
+            </p>
+            <p class="control">
+                <input class="input" type="file" name="file" required>
+            </p>
+            <p class="control">
+                <button class="button is-primary" type="submit">Upload & OCR</button>
+            </p>
+        </div>
+        <p class="help">Uploads are OCR'd immediately; newly created questions appear in the moderation list below.</p>
+    </form>
+</div>
+
+<table class="table is-fullwidth is-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Year</th>
+            <th>Subject</th>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for question in questions %}
+        <tr>
+            <td>{{ question.id }}</td>
+            <td>{{ question.year }}</td>
+            <td>{{ question.subject }}</td>
+            <td>{{ question.topic }}</td>
+            <td>{{ question.status.value }}</td>
+            <td>
+                <a class="button is-small" href="/questions/{{ question.id }}">Review</a>
+                <form method="post" action="/admin/questions/{{ question.id }}/publish" style="display:inline">
+                    <button class="button is-small is-success" type="submit">Publish</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

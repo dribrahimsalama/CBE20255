@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" class="box">
+    <div class="field is-grouped">
+        <p class="control is-expanded">
+            <input class="input" type="text" name="keyword" placeholder="Search keyword" value="{{ keyword or '' }}">
+        </p>
+        <p class="control">
+            <button class="button is-primary" type="submit">Search</button>
+        </p>
+        <p class="control">
+            <a class="button" href="/admin/review">Review queue</a>
+        </p>
+    </div>
+</form>
+
+<table class="table is-fullwidth is-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Year</th>
+            <th>Subject</th>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Preview</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for question in questions %}
+        <tr>
+            <td><a href="/questions/{{ question.id }}">{{ question.id }}</a></td>
+            <td>{{ question.year }}</td>
+            <td>{{ question.subject }}</td>
+            <td>{{ question.topic }}</td>
+            <td>{{ question.status.value }}</td>
+            <td>{{ question.text[:120] }}...</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

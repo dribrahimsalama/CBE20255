@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+    <h2 class="title is-4">Question {{ question.id }}</h2>
+    <p><strong>Year:</strong> {{ question.year }}</p>
+    <p><strong>Subject:</strong> {{ question.subject }}</p>
+    <p><strong>Topic:</strong> {{ question.topic }}</p>
+    <p><strong>Page:</strong> {{ question.page }}</p>
+    <p><strong>Status:</strong> {{ question.status.value }}</p>
+    <hr>
+    <p>{{ question.text }}</p>
+    <figure class="image mt-4">
+        <img src="{{ question.image_path }}" alt="Question image" />
+    </figure>
+</div>
+
+<div class="box">
+    <h3 class="title is-5">Edit metadata & OCR text</h3>
+    <form method="post" action="/admin/questions/{{ question.id }}/update">
+        <div class="field">
+            <label class="label">Year</label>
+            <div class="control">
+                <input class="input" type="number" name="year" value="{{ question.year }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Subject</label>
+            <div class="control">
+                <input class="input" type="text" name="subject" value="{{ question.subject }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Topic</label>
+            <div class="control">
+                <input class="input" type="text" name="topic" value="{{ question.topic }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Page</label>
+            <div class="control">
+                <input class="input" type="number" name="page" value="{{ question.page }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Status</label>
+            <div class="control">
+                <div class="select">
+                    <select name="status">
+                        {% for state in ['draft', 'pending_review', 'published'] %}
+                        <option value="{{ state }}" {% if question.status.value == state %}selected{% endif %}>{{ state }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">OCR text</label>
+            <div class="control">
+                <textarea class="textarea" name="text" rows="8">{{ question.text }}</textarea>
+            </div>
+        </div>
+        <div class="field">
+            <button class="button is-link" type="submit">Save</button>
+            <a class="button is-light" href="/admin/review">Back to review</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
